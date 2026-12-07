@@ -2,6 +2,7 @@
 
 package br.com.gavision.afericao.app
 
+import android.content.pm.ApplicationInfo
 import android.graphics.Matrix
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -39,6 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -80,6 +82,11 @@ fun DebugScreen(engine: DebugEngine) {
         }
     }
 
+    if (mode == AppMode.PRODUCTION) {
+        val debuggable = (LocalContext.current.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        TowerScreen(engine, if (debuggable) ({ mode = AppMode.DEBUG_VISION }) else null)
+        return
+    }
     Column(Modifier.fillMaxSize().background(Color(0xFF0B0F14)).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(6.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             for (m in AppMode.entries) FilterChip(selected = mode == m, onClick = { mode = m }, label = { Text(m.label + if (m.implemented) "" else " (nao implementado)", fontSize = 12.sp) })
@@ -124,7 +131,7 @@ private fun CameraView(
                 val ys = fo.landmarks.map { it.y * h }
                 FaceBox((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, xs.max() - xs.min(), ys.max() - ys.min())
             }
-        framer.update(box, dt)
+        framer.update(if (cfg.isOn(Layer.MIRROR)) box?.mirroredHorizontally(w.toDouble()) else box, dt)
     }
     val crop = if (cfg.isOn(Layer.AUTO_FRAMING) && !cfg.isOn(Layer.ORIGINAL_IMAGE)) framer.crop else null
     val tf =

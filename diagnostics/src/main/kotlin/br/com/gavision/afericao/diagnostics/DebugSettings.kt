@@ -4,7 +4,7 @@ package br.com.gavision.afericao.diagnostics
 enum class AppMode(val label: String, val implemented: Boolean) {
     DEBUG_VISION("Debug Vision", true),
     CALIBRATION("Calibration", false),
-    PRODUCTION("Production", false),
+    PRODUCTION("Production", true),
 }
 
 /** Camadas graficas/informativas ligaveis individualmente (secao 15.7). */
