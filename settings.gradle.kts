@@ -8,4 +8,4 @@ dependencyResolutionManagement {
 rootProject.name = "cameratorrega"
 
 // Motor de afericao: JVM puro, sem Android, reutilizavel no GA Vision.
-include(":core", ":calibration", ":optical", ":tracking", ":measurement", ":testing")
+include(":core", ":calibration", ":optical", ":tracking", ":framing", ":measurement", ":testing", ":lab")

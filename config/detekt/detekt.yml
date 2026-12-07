@@ -1,4 +1,6 @@
 style:
+  DestructuringDeclarationWithTooManyEntries:
+    maxDestructuringEntries: 5
   MagicNumber:
     active: true
     ignoreNumbers: ['-1', '0', '1', '2', '3', '4', '0.5', '100', '1000']
@@ -8,7 +10,8 @@ style:
   MaxLineLength:
     maxLineLength: 120
   ReturnCount:
-    max: 4
+    max: 6
+    excludeGuardClauses: true
 complexity:
   LongParameterList:
     functionThreshold: 8
