@@ -4,7 +4,10 @@ import kotlin.math.abs
 import kotlin.math.exp
 
 /** Retangulo do rosto (com armacao, se visivel) em coordenadas da imagem rotacionada. */
-data class FaceBox(val centerX: Double, val centerY: Double, val width: Double, val height: Double)
+data class FaceBox(val centerX: Double, val centerY: Double, val width: Double, val height: Double) {
+    /** O recorte do [ViewTransform] vive na imagem JA espelhada; a caixa do rosto vem sem espelho. */
+    fun mirroredHorizontally(imageWidth: Double) = copy(centerX = imageWidth - centerX)
+}
 
 data class FramingConfig(
     /** Altura do rosto / altura do recorte desejada. */

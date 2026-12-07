@@ -106,4 +106,16 @@ class FramingTest {
         f.update(FaceBox(640.0, 480.0, 300.0, 400.0), 0.033)
         assertTrue(f.crop.width > 0.0)
     }
+
+    @Test
+    fun mirroredFaceMakesTheFramerCropFollowTheMirroredImage() {
+        // rosto no lado esquerdo da captura = lado DIREITO da imagem espelhada: o recorte deve ir para a direita
+        val f = AdaptiveFramer(960.0, 1280.0, 0.625)
+        val face = FaceBox(250.0, 640.0, 250.0, 330.0)
+        repeat(300) { f.update(face.mirroredHorizontally(960.0), 0.033) }
+        assertTrue(f.crop.centerX > 960.0 / 2, "recorte seguiu o lado errado: ${f.crop.centerX}")
+        // o centro do recorte fica entre o centro da imagem e o rosto espelhado (710), sem sair da imagem
+        assertTrue(f.crop.centerX in 600.0..710.0, "centro fora do esperado: ${f.crop.centerX}")
+        assertTrue(f.crop.x >= 0.0 && f.crop.x + f.crop.width <= 960.0 + 1e-6)
+    }
 }
