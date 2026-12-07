@@ -21,3 +21,10 @@ Dados **medidos** nesta máquina (Mac, AVFoundation + IOKit) em 2026-12-07. Ver 
 - Campo de visão real, parâmetros intrínsecos e distorção da lente (exigem calibração com alvo xadrez).
 - Latência de captura ponta a ponta e comportamento em USB do tablet.
 - Controles UVC (Processing Unit/Camera Terminal) expostos ao Android — o macOS não lista os descritores.
+
+## Modelos MediaPipe (baixados em 2026-12-07 com autorizacao; `./tools/fetch_models.sh`, ignorados pelo git)
+| Arquivo | Bytes | SHA-256 |
+|---|---|---|
+| face_landmarker.task | 3758596 | 64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff |
+| pose_landmarker_full.task | 9398198 | 5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1 |
+Licenca dos modelos: conferir o model card oficial antes de distribuir comercialmente (pendente).

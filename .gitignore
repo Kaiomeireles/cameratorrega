@@ -13,3 +13,4 @@ captures/
 /captures/
 **/sessions/
 *.hprof
+/models/
