@@ -12,3 +12,7 @@ ktlint_standard_function-naming = disabled
 ktlint_standard_no-wildcard-imports = disabled
 [*.md]
 trim_trailing_whitespace = false
+
+# tabelas de indices da malha facial e linhas de diagnostico: dados, nao logica
+[diagnostics/**/{LandmarkInspector,DiagnosticsExporter,MeasurementDiagnostics,CalibrationDiagnostics}.kt]
+max_line_length = off
