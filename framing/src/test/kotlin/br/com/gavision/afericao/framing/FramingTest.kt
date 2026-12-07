@@ -98,4 +98,12 @@ class FramingTest {
         // iris 11,7 mm a 500 mm com f = 1450 px -> 33,93 px
         assertEquals(500.0, DistanceEstimator.fromIrisPx(1450 * 11.7 / 500, 1450.0), 1e-9)
     }
+
+    @Test
+    fun framerSurvivesFloatingPointRoundingOfTheWidestCrop() {
+        // 1280x960 com canvas ~ 1000x806: rotatedWidth - w ficava -1e-13 e coerceIn lancava excecao.
+        val f = AdaptiveFramer(1280.0, 960.0, 1000.0 / 806.0)
+        f.update(FaceBox(640.0, 480.0, 300.0, 400.0), 0.033)
+        assertTrue(f.crop.width > 0.0)
+    }
 }

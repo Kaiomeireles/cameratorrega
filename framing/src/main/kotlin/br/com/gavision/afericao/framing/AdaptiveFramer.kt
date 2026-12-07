@@ -98,8 +98,8 @@ class AdaptiveFramer(
     private fun clamp(r: CropRect): CropRect {
         val h = minOf(r.height, rotatedHeight, rotatedWidth / screenAspect)
         val w = h * screenAspect
-        val x = r.centerX.minus(w / 2).coerceIn(0.0, rotatedWidth - w)
-        val y = r.centerY.minus(h / 2).coerceIn(0.0, rotatedHeight - h)
+        val x = r.centerX.minus(w / 2).coerceIn(0.0, (rotatedWidth - w).coerceAtLeast(0.0))
+        val y = r.centerY.minus(h / 2).coerceIn(0.0, (rotatedHeight - h).coerceAtLeast(0.0))
         return CropRect(x, y, w, h)
     }
 }
