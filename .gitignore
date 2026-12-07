@@ -1,0 +1,15 @@
+.gradle/
+build/
+*.iml
+.idea/
+local.properties
+.DS_Store
+*.apk
+*.aab
+captures/
+*.jks
+*.keystore
+# dados biometricos nunca entram no repositorio
+/captures/
+**/sessions/
+*.hprof
