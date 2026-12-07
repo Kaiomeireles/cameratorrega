@@ -16,6 +16,7 @@ android {
 
 dependencies {
     api(project(":tracking"))
+    api(project(":calibration"))
     api(libs.mediapipe.tasks.vision)
     implementation("org.opencv:opencv:4.14.0")
 }
