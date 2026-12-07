@@ -7,10 +7,19 @@ enum class Stage(val label: String) {
     EYE_PROCESSING("Processamento ocular"),
     MEASUREMENT("Calculo das afericoes"),
     CONVERT("Conversao do quadro"),
-    TOTAL_LATENCY("Latencia total (captura->resultado)"),
+    OPENCV("Metricas de imagem (OpenCV)"),
+    TOTAL_LATENCY("Latencia sensor->resultado"),
+    PIPELINE("Tempo do pipeline (entrada->saida)"),
 }
 
-enum class Counter(val label: String) { CAPTURE("Captura"), PROCESSING("Processamento"), RENDER("Renderizacao") }
+enum class Counter(val label: String) {
+    CAPTURE("Captura (sensor)"),
+    DELIVERED("Entregue ao pipeline"),
+    PROCESSING("Pipeline completo"),
+    MEDIAPIPE("MediaPipe"),
+    OPENCV("OpenCV"),
+    RENDER("Renderizacao"),
+}
 
 data class StageStats(val last: Double, val mean: Double, val p95: Double, val samples: Int)
 
@@ -50,7 +59,7 @@ class PerformanceMonitor(
             when (counter) {
                 Counter.CAPTURE -> captured++
                 Counter.PROCESSING -> processed++
-                Counter.RENDER -> Unit
+                else -> Unit
             }
         }
     }

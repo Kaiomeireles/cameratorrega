@@ -32,6 +32,8 @@ class ViewTransform(
     /** Pixels de tela por pixel de captura (mesmo valor nos dois eixos). */
     val scale: Double = minOf(screenWidth / this.crop.width, screenHeight / this.crop.height)
 
+    /** Captura -> tela (para desenhar bitmaps com a MESMA matriz dos overlays). */
+    val toScreenAffine: Affine get() = forward
     private val forward: Affine
     private val backward: Affine
 
