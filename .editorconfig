@@ -16,3 +16,7 @@ trim_trailing_whitespace = false
 # tabelas de indices da malha facial e linhas de diagnostico: dados, nao logica
 [diagnostics/**/{LandmarkInspector,DiagnosticsExporter,MeasurementDiagnostics,CalibrationDiagnostics}.kt]
 max_line_length = off
+
+# app de laboratorio: UI e telemetria densas
+[app/**.kt]
+max_line_length = off

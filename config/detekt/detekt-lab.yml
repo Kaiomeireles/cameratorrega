@@ -1,0 +1,32 @@
+# Perfil para o app de laboratorio (:app). Codigo de UI/diagnostico denso, nao entra na torre.
+# O motor (core, calibration, optical, tracking, framing, measurement, diagnostics) segue o perfil estrito.
+complexity:
+  LongMethod:
+    active: false
+  LongParameterList:
+    active: false
+  CyclomaticComplexMethod:
+    active: false
+  ComplexCondition:
+    active: false
+  TooManyFunctions:
+    active: false
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: false
+  ReturnCount:
+    active: false
+  UnusedPrivateMember:
+    active: true
+  DestructuringDeclarationWithTooManyEntries:
+    active: false
+  LoopWithTooManyJumpStatements:
+    active: false
+naming:
+  MatchingDeclarationName:
+    active: false
+exceptions:
+  TooGenericExceptionCaught:
+    active: false

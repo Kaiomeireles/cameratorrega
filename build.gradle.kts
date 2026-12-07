@@ -18,7 +18,8 @@ subprojects {
     version = "0.1.0-SNAPSHOT"
 
     extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
-        config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+        val labProfile = if (name == "app") listOf(rootProject.file("config/detekt/detekt-lab.yml")) else emptyList()
+        config.setFrom(listOf(rootProject.file("config/detekt/detekt.yml")) + labProfile)
         buildUponDefaultConfig = true
     }
 
@@ -26,8 +27,13 @@ subprojects {
         apply(plugin = "org.jetbrains.kotlin.jvm")
         extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension> {
             jvmToolchain(21)
-            compilerOptions { allWarningsAsErrors.set(true) }
+            compilerOptions {
+                allWarningsAsErrors.set(true)
+                // bytecode 17: consumivel por Android (app lab e GA Vision) sem reescrever
+                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+            }
         }
+        tasks.withType<JavaCompile>().configureEach { options.release.set(17) }
         dependencies {
             "testImplementation"(rootProject.libs.junit)
             "testImplementation"(rootProject.libs.kotlin.test)
