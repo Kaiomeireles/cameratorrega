@@ -10,3 +10,14 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versioname
 - `tracking`: One Euro, estabilizador, pose da cabeça, refinador de pupila.
 - `measurement`/`testing`: portões, orçamento de incerteza, agregação multi-quadro, cena sintética, estatística de concordância.
 - `core`: vetores, álgebra linear, `MeasurementResult`, catálogo de medidas e requisitos.
+- `diagnostics`: telemetria de desempenho, estimativa de olhar/piscada, inspetor de landmarks, exportação JSON/CSV, modos de operação.
+- `vision`: MediaPipe Tasks Vision 1.3.0 (rosto 478 pts e corpo 33 pts) e métricas OpenCV 4.14.0.
+- `app`: Debug Vision (laboratório de diagnóstico em retrato) com sobreposições, painéis, congelar, inspetor e exportação.
+
+### Corrigido
+- `AdaptiveFramer`: arredondamento de ponto flutuante gerava limite máximo negativo e derrubava o app.
+
+### Observações
+- O MediaPipe 1.3.0 exige minSdk 28; o GA Vision hoje usa 26. Registrado como pendência de integração.
+- Android Emulator com a EMEET do Mac como `webcam0`: o emulador precisa ser iniciado de um terminal do usuário (permissão de câmera do macOS).
+
