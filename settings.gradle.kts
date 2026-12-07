@@ -7,5 +7,8 @@ dependencyResolutionManagement {
 }
 rootProject.name = "cameratorrega"
 
-// Motor de afericao: JVM puro, sem Android, reutilizavel no GA Vision.
-include(":core", ":calibration", ":optical", ":tracking", ":framing", ":measurement", ":testing", ":lab")
+// Motor de afericao e diagnostico: JVM puro, sem Android, reutilizavel no GA Vision.
+include(":core", ":calibration", ":optical", ":tracking", ":framing", ":measurement", ":testing", ":lab", ":diagnostics")
+
+// Android: adaptadores de visao (MediaPipe) e laboratorio independente.
+include(":vision", ":app")
