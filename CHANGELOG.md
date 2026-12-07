@@ -15,9 +15,11 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versioname
 - `app`: Debug Vision (laboratório de diagnóstico em retrato) com sobreposições, painéis, congelar, inspetor e exportação.
 
 - `app`: modo Production, a experiência da torre em retrato (moldura oval, orientações, captura automática por estabilidade, resultados com selo de validade).
+- `calibration`/`vision`/`app`: modo Calibration (detecção de tabuleiro, seleção de vistas variadas, cálculo, avaliação honesta e gravação).
 
 ### Corrigido
 - `AdaptiveFramer`: arredondamento de ponto flutuante gerava limite máximo negativo e derrubava o app.
+- Detector de tabuleiro: convenção de pixel do OpenCV (centro) unificada com a do sistema (borda), removendo 0,7 px de erro sistemático.
 - Enquadramento adaptativo: o recorte seguia o lado oposto do rosto com o espelho ligado (a caixa do rosto era passada sem espelho).
 
 ### Observações

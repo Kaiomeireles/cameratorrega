@@ -24,5 +24,25 @@
    erro deve ser ≤ 1/3 da tolerância. Registrar em `docs/validation/`.
 4. Refazer após qualquer impacto, troca de câmera/resolução, ou a cada N meses (definir em campo).
 
+## Modo Calibration do app (implementado)
+O app de laboratório tem o modo **Calibration**: detecta o tabuleiro com `findChessboardCornersSB` (OpenCV), só
+registra vistas com o tabuleiro **parado** e **diferentes** das já aceitas (posição, distância, inclinação), calcula com o
+`IntrinsicCalibrator` (Zhang + Levenberg–Marquardt) e avalia o resultado.
+
+- **Tabuleiro:** 9x6 cantos internos (10x7 quadrados), lado medido no papel impresso, colado em superfície plana e rígida.
+  Erro de 1% no lado vira 1% em toda medida em mm. Grades quadradas são recusadas (ambiguidade de 90°).
+- **Convenção de pixel:** o OpenCV conta pelo centro do pixel; o detector soma 0,5 px para ficar na convenção de borda do
+  resto do sistema. Sem isso há ~0,7 px de erro sistemático (medido no autoteste: 0,67 px → 0,11 px).
+- **Critérios de aceitação** (`AssessmentPolicy`, **suposições de engenharia**, não medidas nesta câmera): ≥ 12 vistas,
+  RMS ≤ 0,5 px, ≥ 7 das 9 regiões da imagem cobertas, fx ≈ fy (3%), centro óptico a menos de 10% do centro.
+- **Estados:** `CONSISTENT` (passou nos critérios; ainda **não validada**) ou `INSUFFICIENT` (nada é gravado).
+  Uma calibração ruim nunca substitui uma boa em silêncio.
+- **Arquivo:** `calibration.json` no armazenamento privado do app, com resolução e rotação em que valeu. Outra resolução
+  ou rotação exige recalibrar (o app avisa).
+- **Autoteste:** desenha um tabuleiro sintético em perspectiva e confere os 54 cantos contra a posição conhecida.
+  Prova o detector e a ordem dos cantos neste aparelho; **não** prova a precisão da câmera real.
+
+Falta: calibrar com a EMEET de verdade e validar com objeto de tamanho conhecido independente do tabuleiro.
+
 ## O que a calibração NÃO resolve
 Reflexos nas lentes, erro de localização da pupila, rotação 3D da cabeça (mitigada por portão de yaw), profundidade da pupila.
