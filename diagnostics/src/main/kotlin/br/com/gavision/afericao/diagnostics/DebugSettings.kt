@@ -3,7 +3,7 @@ package br.com.gavision.afericao.diagnostics
 /** Modos de operacao. A infraestrutura de diagnostico existe em todos; so a apresentacao muda. */
 enum class AppMode(val label: String, val implemented: Boolean) {
     DEBUG_VISION("Debug Vision", true),
-    CALIBRATION("Calibration", false),
+    CALIBRATION("Calibration", true),
     PRODUCTION("Production", true),
 }
 

@@ -82,6 +82,10 @@ fun DebugScreen(engine: DebugEngine) {
         }
     }
 
+    if (mode == AppMode.CALIBRATION) {
+        CalibrationScreen(engine) { mode = AppMode.DEBUG_VISION }
+        return
+    }
     if (mode == AppMode.PRODUCTION) {
         val debuggable = (LocalContext.current.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
         TowerScreen(engine, if (debuggable) ({ mode = AppMode.DEBUG_VISION }) else null)
@@ -248,7 +252,7 @@ private fun Panel(
 }
 
 @Composable
-private fun Table(lines: List<DiagLine>) {
+internal fun Table(lines: List<DiagLine>) {
     for (l in lines) {
         val c =
             when (l.validity) {

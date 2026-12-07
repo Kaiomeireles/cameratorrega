@@ -22,6 +22,7 @@ import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
+import br.com.gavision.afericao.calibration.CalibrationFile
 import br.com.gavision.afericao.core.Vec2
 import br.com.gavision.afericao.diagnostics.Availability
 import br.com.gavision.afericao.diagnostics.BlinkDetector
@@ -41,6 +42,7 @@ import br.com.gavision.afericao.diagnostics.Size
 import br.com.gavision.afericao.diagnostics.Stage
 import br.com.gavision.afericao.diagnostics.TrackingDiagnostics
 import br.com.gavision.afericao.diagnostics.TrackingStatus
+import br.com.gavision.afericao.diagnostics.Validity
 import br.com.gavision.afericao.tracking.FaceMesh
 import br.com.gavision.afericao.tracking.FaceObservation
 import br.com.gavision.afericao.tracking.GrayPatch
@@ -113,6 +115,14 @@ class DebugEngine(private val context: Context, private val owner: LifecycleOwne
     val probe = SystemProbe(context)
     val modelInfo = MutableStateFlow<List<String>>(emptyList())
 
+    /** Calibracao gravada pelo modo Calibration; null = nenhuma (ou arquivo invalido). */
+    val calibration = MutableStateFlow<CalibrationFile?>(null)
+
+    fun loadCalibration() {
+        val f = java.io.File(context.filesDir, "calibration.json")
+        calibration.value = if (f.exists()) CalibrationFile.fromJson(f.readText()) else null
+    }
+
     private val executor = Executors.newSingleThreadExecutor { Thread(it, "debug-vision-analysis") }
     private val tracking = TrackingDiagnostics()
     private val head = HeadPoseEstimator()
@@ -139,6 +149,7 @@ class DebugEngine(private val context: Context, private val owner: LifecycleOwne
     val usbCameras = MutableStateFlow<List<String>>(emptyList())
 
     fun start() {
+        loadCalibration()
         usbCameras.value = probe.usbCameras()
         restartModels()
         bindCamera()
@@ -383,8 +394,26 @@ class DebugEngine(private val context: Context, private val owner: LifecycleOwne
             DebugState(
                 bmp, faceObs, poseObs, headPose, gazeEst, blink.eyesClosed, blink.blinkCount, pupils, stabilized,
                 lastPerf, tracking.status(now), cameraDiagnostics(bmp, ctl), systemStatus, mLines,
-                CalibrationDiagnostics.lines(null, bmp.width, bmp.height), now,
+                calibrationLinesFor(bmp, ctl), now,
             )
+    }
+
+    private fun calibrationLinesFor(
+        bmp: Bitmap,
+        ctl: Controls,
+    ): List<DiagLine> {
+        val f = calibration.value ?: return CalibrationDiagnostics.lines(null, bmp.width, bmp.height)
+        if (f.quarterTurns != ctl.mountQuarterTurns) {
+            return listOf(
+                DiagLine(
+                    "Calibracao",
+                    "rotacao diferente",
+                    Validity.UNAVAILABLE,
+                    "calibrada com ${f.quarterTurns * QUARTER_DEG} graus, em uso ${ctl.mountQuarterTurns * QUARTER_DEG}: recalibrar",
+                ),
+            )
+        }
+        return CalibrationDiagnostics.lines(f.intrinsics, bmp.width, bmp.height, f.status)
     }
 
     private fun refinePupils(
@@ -479,6 +508,7 @@ class DebugEngine(private val context: Context, private val owner: LifecycleOwne
     }
 
     private companion object {
+        const val QUARTER_DEG = 90
         const val FACE_MODEL = "face_landmarker.task"
         const val POSE_MODEL = "pose_landmarker_full.task"
         const val NANOS = 1e9
