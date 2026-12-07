@@ -14,8 +14,11 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versioname
 - `vision`: MediaPipe Tasks Vision 1.3.0 (rosto 478 pts e corpo 33 pts) e métricas OpenCV 4.14.0.
 - `app`: Debug Vision (laboratório de diagnóstico em retrato) com sobreposições, painéis, congelar, inspetor e exportação.
 
+- `app`: modo Production, a experiência da torre em retrato (moldura oval, orientações, captura automática por estabilidade, resultados com selo de validade).
+
 ### Corrigido
 - `AdaptiveFramer`: arredondamento de ponto flutuante gerava limite máximo negativo e derrubava o app.
+- Enquadramento adaptativo: o recorte seguia o lado oposto do rosto com o espelho ligado (a caixa do rosto era passada sem espelho).
 
 ### Observações
 - O MediaPipe 1.3.0 exige minSdk 28; o GA Vision hoje usa 26. Registrado como pendência de integração.
